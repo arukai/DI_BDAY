@@ -52,9 +52,9 @@ footer{position:absolute;bottom:0;left:0;right:0;height:64px;z-index:30;backgrou
 .box:active{transform:scale(.93)}
 .box b{font-size:34px;font-family:'Nunito'}
 .box.dim{opacity:.4;filter:grayscale(.6)}
-.fig{aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#fff}
-.fig img{width:100%;height:100%;object-fit:cover}
-.fig.dim{opacity:.5}.fig.win{outline:4px solid var(--car);transform:scale(1.06)}
+.fig{aspect-ratio:3/4;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.fig img{max-width:100%;max-height:100%;object-fit:contain}
+.fig.dim{opacity:.5}.fig.win{transform:scale(1.12);filter:drop-shadow(0 0 10px #c8915b)}
 @keyframes shake{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
 .shake{animation:shake .15s linear 6}
 #gift{position:absolute;inset:0;z-index:60;background:rgba(20,10,5,.8);align-items:center;justify-content:center;display:flex}
@@ -130,7 +130,7 @@ footer{position:absolute;bottom:0;left:0;right:0;height:64px;z-index:30;backgrou
 </div>
 <style>@keyframes pulse{50%{opacity:.4}}</style>
 <script>
-const PHOTOS=["photos/01-bears.jpg", "photos/02-winter.jpg", "photos/03-cat.jpg", "photos/04-dog.jpg", "photos/05-mirror.jpg", "photos/06-wink.jpg", "photos/07-costumes.jpg", "photos/08-sumo.jpg"], FIGS=["figures/nyota-1.jpg", "figures/nyota-2.jpg", "figures/nyota-3.jpg", "figures/nyota-4.jpg", "figures/nyota-5.jpg", "figures/nyota-6.jpg", "figures/nyota-7.jpg", "figures/nyota-8.jpg", "figures/nyota-9.jpg"];
+const PHOTOS=["photos/01-bears.jpg", "photos/02-winter.jpg", "photos/03-cat.jpg", "photos/04-dog.jpg", "photos/05-mirror.jpg", "photos/06-wink.jpg", "photos/07-costumes.jpg", "photos/08-sumo.jpg"], FIGS=["figures/nyota-1.png", "figures/nyota-2.png", "figures/nyota-3.png", "figures/nyota-4.png", "figures/nyota-5.png", "figures/nyota-6.png", "figures/nyota-7.png", "figures/nyota-8.png", "figures/nyota-9.png"];const NAMES=["Goodnight Kitty", "Hi Lumi", "3PM", "Let's Draw", "Happy Harvest", "Star Catcher", "Hopscotch", "Sunny Nap", "Spring Outing"];
 const CAP=["Два мишки 🐻","Зимняя муза ❄️","Подруга всех котиков 🐈‍⬛","Режим собачки 🐶","Зеркальный флекс 🪞","Подмигнула 😘","Банда в костюмах 🤪","Сумо-девочки 💪"],ROT=[-2,2,-3,3,2,-2,3,-3];
 function cat(f,e,s,d){return `<svg width="${s}" height="${s}" viewBox="0 0 100 100"><polygon points="12,44 16,8 44,26" fill="${f}"/><polygon points="88,44 84,8 56,26" fill="${f}"/><polygon points="19,36 21,18 35,28" fill="${e}"/><polygon points="81,36 79,18 65,28" fill="${e}"/><ellipse cx="50" cy="56" rx="40" ry="34" fill="${f}"/><ellipse cx="35" cy="52" rx="5" ry="${d?6:7}" fill="${d?'#fff':'#2b1a12'}"/><ellipse cx="65" cy="52" rx="5" ry="${d?6:7}" fill="${d?'#fff':'#2b1a12'}"/><polygon points="46,62 54,62 50,67" fill="#e58f8f"/><path d="M50,67 Q44,76 38,70 M50,67 Q56,76 62,70" stroke="${d?'#fff':'#2b1a12'}" stroke-width="2" fill="none"/><path d="M8,58 L28,62 M8,70 L28,67 M92,58 L72,62 M92,70 L72,67" stroke="${d?'#ddd':'#5a3826'}" stroke-width="2"/></svg>`}
 document.getElementById('introCat').innerHTML=cat('#c8915b','#f2c9a0',130);
@@ -187,7 +187,7 @@ let order=[...FIGS.keys()].sort(()=>Math.random()-.5),pick=null;
 function render(){bhint.textContent=pick===null?'Выбери ОДНУ коробочку. Что внутри — то и твой подарок! 🎂':'Твой подарок выбран! 🎁';
  g9.innerHTML=order.map((k,j)=>pick===null?`<button class="box" onclick="pk(${j},this)"><b>?</b>мяу</button>`:`<div class="fig ${j===pick?'win':'dim'}"><img src="${FIGS[k]}" alt=""></div>`).join('')}
 function pk(j,el){if(pick!==null)return;el.classList.add('shake');tone(330,.15);setTimeout(()=>{pick=j;render();gift_()},900)}
-function gift_(){gift.innerHTML=`<div class="card" style="width:86%;text-align:center"><img src="${FIGS[order[pick]]}" style="height:250px;max-width:100%;object-fit:contain;border-radius:14px"><h3 class="hand" style="font-size:34px;color:var(--esp);margin-top:6px">Твоя Нёта! 🤎</h3><p class="hand" style="font-size:24px;line-height:1.1;color:var(--moc)">С днём рождения, Динара!<br>Это твой подарок 🎁</p><button class="btn" style="margin-top:10px" onclick="gift.classList.add('hidden')">Мяу, спасибо! 🐾</button></div>`;gift.classList.remove('hidden');confetti({particleCount:150,spread:110,origin:{y:.5}})}
+function gift_(){gift.innerHTML=`<div class="card" style="width:86%;text-align:center">${order[pick]===8?'<div style="display:inline-block;background:var(--esp);color:var(--cr);font-weight:800;font-size:11px;padding:3px 10px;border-radius:6px;margin-bottom:4px">SECRET EDITION ✨</div><br>':''}<img src="${FIGS[order[pick]]}" style="height:250px;max-width:100%;object-fit:contain"><h3 class="hand" style="font-size:34px;color:var(--esp);margin-top:6px">${NAMES[order[pick]]} 🤎</h3><p class="hand" style="font-size:24px;line-height:1.1;color:var(--moc)">С днём рождения, Динара!<br>Это твой подарок 🎁</p><button class="btn" style="margin-top:10px" onclick="gift.classList.add('hidden')">Мяу, спасибо! 🐾</button></div>`;gift.classList.remove('hidden');confetti({particleCount:150,spread:110,origin:{y:.5}})}
 render();
 // tones
 let ac;function tone(f,d){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
