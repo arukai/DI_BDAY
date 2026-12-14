@@ -112,7 +112,7 @@ footer{position:absolute;bottom:0;left:0;right:0;height:64px;z-index:30;backgrou
       <div class="card" style="margin:auto 0;min-height:470px;display:flex;flex-direction:column;justify-content:space-between">
         <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--lat);padding-bottom:8px">
           <span class="hand" style="font-size:30px;font-weight:700;color:var(--esp)">Дорогая Динара,</span><span id="c3"></span></div>
-        <div contenteditable="true" class="hand" style="font-size:24px;line-height:1.2;color:var(--ink);margin:10px 0;flex:1">
+        <div class="hand" style="font-size:24px;line-height:1.2;color:var(--ink);margin:10px 0;flex:1">
           С днём рождения! 🎂 Тебе 21, и это твой год!<br><br>
           Желаю, чтобы дома тебя всегда ждало мурчащее счастье, а рядом были те, кто ловит каждый твой мяу-момент 🐈‍⬛<br><br>
           Пусть будет много тепла, вкусного кофе, уютных зимних вечеров и поводов улыбаться. Ты настоящее сокровище 🤎</div>
@@ -185,10 +185,13 @@ function end(){clearInterval(gt);clearInterval(sp);arena.querySelectorAll('.fall
  msg(hi?'🏆':'🐱',(hi?'Мастер котиков! ':'Неплохо! ')+'Твой счёт: <b>'+score+'</b>.<br>С днём рождения, Динара!','Ещё раз');if(hi)confetti({particleCount:120,spread:100,origin:{y:.6}})}
 msg('🐈‍⬛','Лови котиков, а собак избегай! 20 секунд.','Начать');
 // blind boxes
-let order=[...FIGS.keys()].sort(()=>Math.random()-.5),pick=null;
+let order=null,pick=null,busy=false;
+try{const sv=JSON.parse(localStorage.getItem('dinaraBox')||'null');if(sv&&Array.isArray(sv.order)&&sv.order.length===FIGS.length&&Number.isInteger(sv.pick)){order=sv.order;pick=sv.pick}}catch(e){}
+if(!order)order=[...FIGS.keys()].sort(()=>Math.random()-.5);
+function saveBox(){try{localStorage.setItem('dinaraBox',JSON.stringify({order,pick}))}catch(e){}}
 function render(){giftBtn.classList.toggle('hidden',pick===null);bhint.textContent=pick===null?'Выбери ОДНУ коробочку. Что внутри — то и твой подарок! 🎂':'Твой подарок выбран! 🎁';
  g9.innerHTML=order.map((k,j)=>pick===null?`<button class="box" onclick="pk(${j},this)"><b>?</b>мяу</button>`:`<div class="fig ${j===pick?'win':'dim'}"><img src="${FIGS[k]}" alt=""></div>`).join('')}
-function pk(j,el){if(pick!==null)return;el.classList.add('shake');tone(330,.15);setTimeout(()=>{pick=j;render();gift_()},900)}
+function pk(j,el){if(pick!==null||busy)return;busy=true;el.classList.add('shake');tone(330,.15);setTimeout(()=>{pick=j;saveBox();render();gift_()},900)}
 function gift_(){gift.innerHTML=`<div class="card" style="width:86%;text-align:center">${order[pick]===8?'<div style="display:inline-block;background:var(--esp);color:var(--cr);font-weight:800;font-size:11px;padding:3px 10px;border-radius:6px;margin-bottom:4px">SECRET EDITION ✨</div><br>':''}<img src="${FIGS[order[pick]]}" style="height:250px;max-width:100%;object-fit:contain"><h3 class="hand" style="font-size:34px;color:var(--esp);margin-top:6px">${NAMES[order[pick]]} 🤎</h3><p class="hand" style="font-size:24px;line-height:1.1;color:var(--moc)">С днём рождения, Динара!<br>Это твой подарок 🎁</p><button class="btn" style="margin-top:10px" onclick="gift.classList.add('hidden')">Мяу, спасибо! 🐾</button></div>`;gift.classList.remove('hidden');confetti({particleCount:150,spread:110,origin:{y:.5}})}
 render();
 // tones
