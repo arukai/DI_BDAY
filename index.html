@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>С днём рождения, Динара! 🐈‍⬛</title>
+<meta name="claude:search" content="Интерактивная поздравительная открытка с днём рождения для Динары, 21 год. Задуть свечи на торте, листать фотографии, поймать котиков в мини-игре, прочитать письмо и открыть блайнд-бокс. Тёплые коричневые тона, много кошек, фоновая музыка.">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@600;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--esp:#3a2318;--moc:#6f4a35;--car:#c8915b;--lat:#e8d2b4;--cr:#f7ecda;--ink:#2b1a12;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{color-scheme:light}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Nunito',system-ui,sans-serif;background:radial-gradient(circle at 50% 0,#6f4a35,#2a170f 75%);display:flex;align-items:center;justify-content:center;padding:8px;user-select:none;overflow:hidden;touch-action:manipulation}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.app{position:relative;width:100%;max-width:420px;height:780px;max-height:96vh;border-radius:38px;border:6px solid var(--car);background:var(--cr);box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden}
+.paws{background:radial-gradient(circle at 20% 30%,rgba(111,74,53,.12) 0 6px,transparent 7px),radial-gradient(circle at 30% 24%,rgba(111,74,53,.12) 0 4px,transparent 5px),radial-gradient(circle at 11% 24%,rgba(111,74,53,.12) 0 4px,transparent 5px),var(--lat);background-size:90px 90px}
+header{position:absolute;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(var(--esp),rgba(58,35,24,0))}
+.chip{background:var(--car);color:var(--esp);font-weight:800;font-size:12px;padding:6px 12px;border-radius:99px}
+#vp{display:flex;height:100%;transition:transform .5s ease-out}
+.slide{flex:0 0 100%;height:100%;padding:60px 16px 78px;position:relative;overflow-y:auto;display:flex;flex-direction:column}
+.title{font-family:'Pacifico',cursive;color:var(--cr);-webkit-text-stroke:6px var(--esp);paint-order:stroke fill;text-shadow:0 5px 0 var(--esp);line-height:1.15;text-align:center}
+.hand{font-family:'Caveat',cursive}
+.s1{background:linear-gradient(170deg,#8a5d43,#4b2d1e)}
+.s2{background:var(--lat)}
+.s3{background:linear-gradient(#d9b48a,#b88457)}
+.s4{background:#c8a27a}
+.s5{background:var(--esp)}
+.card{background:var(--cr);border:4px solid #fff;border-radius:26px;box-shadow:0 14px 26px rgba(0,0,0,.35);padding:14px;position:relative}
+.polaroid{background:#fff;padding:9px 9px 6px;box-shadow:0 4px 10px rgba(58,35,24,.3);position:relative}
+.polaroid img{width:100%;height:150px;object-fit:cover;display:block}
+.polaroid p{font-family:'Caveat',cursive;font-size:20px;text-align:center;color:var(--esp);line-height:1.1;margin-top:5px}
+.tape{position:absolute;top:-10px;width:46px;height:18px;background:rgba(232,210,180,.85);border:1px solid #fff;transform:rotate(-4deg)}
+.sticker{filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 -1px 0 #fff) drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 5px 6px rgba(0,0,0,.3));cursor:pointer;transition:transform .2s}
+.sticker:active{transform:scale(.9) rotate(-6deg)}
+@keyframes flick{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.18) rotate(3deg)}}
+.flame{width:13px;height:22px;border-radius:50%;background:linear-gradient(#ff9d2e,#ffe27a,#fff);animation:flick .5s infinite alternate;box-shadow:0 0 12px #ffb347;transform-origin:bottom}
+.hidden{display:none!important}
+@keyframes rise{0%{transform:translateY(0) rotate(-6deg);opacity:0}10%{opacity:.9}100%{transform:translateY(-900px) rotate(8deg);opacity:0}}
+.float{position:absolute;bottom:-50px;pointer-events:none;animation:rise linear forwards}
+.bubble{position:absolute;top:68px;left:50%;transform:translateX(-50%);z-index:50;background:var(--cr);border:3px solid var(--car);border-radius:18px;padding:7px 16px;text-align:center;font-weight:800;color:var(--esp);font-size:14px;pointer-events:none;white-space:nowrap}
+footer{position:absolute;bottom:0;left:0;right:0;height:64px;z-index:30;background:var(--esp);border-top:4px dashed var(--car);display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.nav{width:40px;height:40px;border-radius:50%;background:var(--car);color:var(--esp);font-size:22px;font-weight:800}
+.dot{border-radius:50%;width:9px;height:9px;background:rgba(200,145,91,.5);margin:0 4px;transition:.2s}
+.dot.on{width:14px;height:14px;background:var(--car)}
+#arena{position:relative;flex:1;border:3px dashed var(--moc);border-radius:20px;background:rgba(247,236,218,.75);overflow:hidden;touch-action:none}
+.fall{position:absolute;font-size:38px}
+.btn{background:var(--esp);color:var(--cr);font-weight:800;padding:10px 24px;border-radius:99px;border:2px solid var(--car);font-size:15px}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1;align-content:center;padding:6px 0}
+.box{aspect-ratio:3/4;border-radius:10px;background:linear-gradient(135deg,#c8915b,#8a5d43 60%,#5a3826);box-shadow:5px 5px 0 rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--cr);font-family:'Caveat',cursive;font-size:20px;line-height:1;transition:transform .2s}
+.box:active{transform:scale(.93)}
+.box b{font-size:34px;font-family:'Nunito'}
+.box.dim{opacity:.4;filter:grayscale(.6)}
+.fig{aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#fff}
+.fig img{width:100%;height:100%;object-fit:cover}
+.fig.dim{opacity:.5}.fig.win{outline:4px solid var(--car);transform:scale(1.06)}
+@keyframes shake{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+.shake{animation:shake .15s linear 6}
+#gift{position:absolute;inset:0;z-index:60;background:rgba(20,10,5,.8);align-items:center;justify-content:center;display:flex}
+#intro{position:absolute;inset:0;z-index:70;background:linear-gradient(160deg,#6f4a35,#2a170f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--cr);text-align:center;padding:24px;cursor:pointer}
+</style>
+</head>
+<body>
+<audio id="bg" loop preload="auto" src="music/you-get-me-so-high.mp3"></audio>
+<div class="app paws">
+  <div id="intro" onclick="openCard()">
+    <div id="introCat"></div>
+    <h1 class="title" style="font-size:34px">Для Динары</h1>
+    <p class="hand" style="font-size:28px">нажми, чтобы открыть 💌<br>(со звуком 🎧)</p>
+  </div>
+  <header>
+    <div class="chip">🎂 21 год!</div>
+    <button id="musicBtn" class="chip" onclick="toggleMusic()" aria-label="Музыка">🎵 музыка</button>
+  </header>
+  <div id="layer" style="position:absolute;inset:0;z-index:20;overflow:hidden;pointer-events:none"></div>
+  <div id="vp">
+    <section class="slide s1">
+      <div style="text-align:center;margin-top:6px">
+        <h2 class="title" style="font-size:30px">С ДНЁМ РОЖДЕНИЯ,</h2>
+        <h2 class="title" style="font-size:58px;color:#f4c58f">Динара!</h2>
+      </div>
+      <div class="card" style="margin:auto 6px 10px;height:330px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;">
+        <div style="position:absolute;top:-34px;left:-12px;transform:rotate(-8deg)" class="sticker" onclick="say('Мурзик','Мяу! Поздравляю! 🐾')" id="c1"></div>
+        <div style="position:absolute;top:-34px;right:-12px;transform:rotate(8deg)" class="sticker" onclick="say('Чёрныш','Мррр… с днюхой! 🖤')" id="c2"></div>
+        <div style="background:var(--moc);color:var(--cr);font-family:'Pacifico';font-size:40px;padding:2px 22px;border-radius:18px;border:3px solid #fff;margin-top:10px">21</div>
+        <div onclick="light()" style="display:flex;flex-direction:column;align-items:center;cursor:pointer">
+          <div id="candles" style="display:flex;gap:12px;margin-bottom:-3px;z-index:2"></div>
+          <div style="width:150px;height:52px;background:#d9b48a;border:3px solid #b88457;border-radius:14px 14px 0 0;position:relative;overflow:hidden"><div style="height:16px;background:#fff8ea;border-radius:0 0 14px 14px"></div></div>
+          <div style="width:210px;height:62px;background:#8a5d43;border:3px solid #5a3826;border-radius:18px 18px 0 0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center"><div style="position:absolute;top:0;width:100%;height:20px;background:#fff8ea;border-radius:0 0 18px 18px"></div><span id="wish" class="hand hidden" style="color:var(--cr);font-size:24px;margin-top:14px;position:relative">загадай желание</span></div>
+          <div style="width:240px;height:14px;background:var(--lat);border-radius:99px;border:2px solid var(--car);margin-top:-2px"></div>
+        </div>
+        <div style="height:44px;text-align:center">
+          <p id="hint" style="font-weight:800;font-size:12px;color:var(--moc);letter-spacing:.05em;animation:pulse 1.5s infinite">Нажми на торт, чтобы зажечь свечи 🕯️</p>
+          <div id="blowBtn" class="hidden" style="display:flex;gap:8px;justify-content:center"><button id="micBtn" class="btn" onclick="mic()">🎤 Дуть в микрофон</button><button class="btn" style="background:var(--moc)" onclick="blow()">💨 Кнопка</button></div>
+        </div>
+      </div>
+    </section>
+    <section class="slide s2 paws">
+      <div style="text-align:center;margin-bottom:12px"><h2 class="title" style="font-size:30px;color:var(--cr)">Лучшие моменты 🐾</h2></div>
+      <div id="photos" style="display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;padding-top:6px"></div>
+    </section>
+    <section class="slide s3">
+      <div style="text-align:center"><h2 class="title" style="font-size:30px">ЛОВИ КОТИКОВ 🐱</h2></div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;margin:10px 0;border-radius:18px;font-weight:800;color:var(--esp)">
+        <span class="hand" style="font-size:26px">Динара</span><span>🐾 <b id="score">0</b> &nbsp;⏱ <b id="tl">20</b>с</span></div>
+      <div id="arena"><div id="amsg" style="position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;gap:12px"></div></div>
+      <p style="text-align:center;font-size:12px;font-weight:800;margin-top:8px;color:var(--esp)">🐱 +1 &nbsp; 🐈‍⬛ +3 &nbsp; 🐶 −2 (собакам вход запрещён!)</p>
+    </section>
+    <section class="slide s4 paws">
+      <div class="card" style="margin:auto 0;min-height:470px;display:flex;flex-direction:column;justify-content:space-between">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--lat);padding-bottom:8px">
+          <span class="hand" style="font-size:30px;font-weight:700;color:var(--esp)">Дорогая Динара,</span><span id="c3"></span></div>
+        <div contenteditable="true" class="hand" style="font-size:24px;line-height:1.2;color:var(--ink);margin:10px 0;flex:1">
+          С днём рождения! 🎂 Тебе 21, и это твой год!<br><br>
+          Желаю, чтобы дома тебя всегда ждало мурчащее счастье, а рядом были те, кто ловит каждый твой мяу-момент 🐈‍⬛<br><br>
+          Пусть будет много тепла, вкусного кофе, уютных зимних вечеров и поводов улыбаться. Ты настоящее сокровище 🤎</div>
+        <p class="hand" style="text-align:right;font-size:30px;font-weight:700;color:var(--esp);border-top:2px solid var(--lat);padding-top:8px">С любовью, Аружан 🤎🐾</p>
+      </div>
+    </section>
+    <section class="slide s5">
+      <div class="hand" style="align-self:center;transform:rotate(-2deg);background:var(--cr);padding:6px 24px;font-size:30px;font-weight:700;text-align:center;line-height:1.1;color:var(--esp)">Открываем<br>блайнд-боксы 🎁</div>
+      <p id="bhint" style="text-align:center;color:var(--lat);font-weight:800;font-size:13px;margin-top:10px"></p>
+      <div id="g9" class="grid9"></div>
+    </section>
+  </div>
+  <div id="bubble" class="bubble hidden"><div id="bn" style="font-size:10px;color:var(--moc)"></div><div id="bt"></div></div>
+  <div id="gift" class="hidden"></div>
+  <footer><button class="nav" onclick="go(cur-1)" aria-label="Назад">‹</button><div id="dots" style="display:flex;align-items:center"></div><button class="nav" onclick="go(cur+1)" aria-label="Вперёд">›</button></footer>
+</div>
+<style>@keyframes pulse{50%{opacity:.4}}</style>
+<script>
+const PHOTOS=["photos/01-bears.jpg", "photos/02-winter.jpg", "photos/03-cat.jpg", "photos/04-dog.jpg", "photos/05-mirror.jpg", "photos/06-wink.jpg", "photos/07-costumes.jpg", "photos/08-sumo.jpg"], FIGS=["figures/nyota-1.jpg", "figures/nyota-2.jpg", "figures/nyota-3.jpg", "figures/nyota-4.jpg", "figures/nyota-5.jpg", "figures/nyota-6.jpg", "figures/nyota-7.jpg", "figures/nyota-8.jpg", "figures/nyota-9.jpg"];
+const CAP=["Два мишки 🐻","Зимняя муза ❄️","Подруга всех котиков 🐈‍⬛","Режим собачки 🐶","Зеркальный флекс 🪞","Подмигнула 😘","Банда в костюмах 🤪","Сумо-девочки 💪"],ROT=[-2,2,-3,3,2,-2,3,-3];
+function cat(f,e,s,d){return `<svg width="${s}" height="${s}" viewBox="0 0 100 100"><polygon points="12,44 16,8 44,26" fill="${f}"/><polygon points="88,44 84,8 56,26" fill="${f}"/><polygon points="19,36 21,18 35,28" fill="${e}"/><polygon points="81,36 79,18 65,28" fill="${e}"/><ellipse cx="50" cy="56" rx="40" ry="34" fill="${f}"/><ellipse cx="35" cy="52" rx="5" ry="${d?6:7}" fill="${d?'#fff':'#2b1a12'}"/><ellipse cx="65" cy="52" rx="5" ry="${d?6:7}" fill="${d?'#fff':'#2b1a12'}"/><polygon points="46,62 54,62 50,67" fill="#e58f8f"/><path d="M50,67 Q44,76 38,70 M50,67 Q56,76 62,70" stroke="${d?'#fff':'#2b1a12'}" stroke-width="2" fill="none"/><path d="M8,58 L28,62 M8,70 L28,67 M92,58 L72,62 M92,70 L72,67" stroke="${d?'#ddd':'#5a3826'}" stroke-width="2"/></svg>`}
+document.getElementById('introCat').innerHTML=cat('#c8915b','#f2c9a0',130);
+c1.innerHTML=cat('#8a5d43','#e8b894',74);c2.innerHTML=cat('#2b1a12','#6f4a35',74,1);c3.innerHTML=cat('#c8915b','#f2c9a0',46);
+// music
+const bg=document.getElementById('bg');let on=false;
+function setM(v){on=v;musicBtn.textContent=v?'🎵 музыка':'🔇 тихо';v?bg.play().catch(()=>{}):bg.pause()}
+function toggleMusic(){setM(!on)}
+function openCard(){intro.classList.add('hidden');setM(true);confetti({particleCount:90,spread:90,origin:{y:.5},colors:['#c8915b','#6f4a35','#f7ecda','#e8d2b4']})}
+// slides
+let cur=0;const N=5;
+for(let i=0;i<N;i++)dots.insertAdjacentHTML('beforeend','<span class="dot"></span>');
+function go(i){if(i<0||i>=N)return;cur=i;vp.style.transform=`translateX(-${i*100}%)`;[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i))}
+go(0);
+let sx=0,sy=0;vp.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+vp.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy)&&!e.target.closest('#arena'))go(cur+(dx<0?1:-1))});
+// floating cats
+const FL=['🐱','🐈‍⬛','🐾','😺','🐈','🤎'];
+setInterval(()=>{const b=document.createElement('div');b.className='float';b.textContent=FL[Math.random()*FL.length|0];b.style.left=Math.random()*88+'%';b.style.fontSize=(24+Math.random()*22)+'px';b.style.animationDuration=(7+Math.random()*5)+'s';layer.appendChild(b);setTimeout(()=>b.remove(),12500)},900);
+// speech
+let st;function say(n,t){bn.textContent=n;bt.textContent=t;bubble.classList.remove('hidden');clearTimeout(st);st=setTimeout(()=>bubble.classList.add('hidden'),2400);tone(520,.12)}
+// candles
+for(let i=0;i<5;i++)candles.insertAdjacentHTML('beforeend','<div style="display:flex;flex-direction:column;align-items:center"><div class="flame hidden"></div><div style="width:10px;height:28px;background:#f2c9a0;border-radius:3px 3px 0 0;border-inline:1px solid #fff"></div></div>');
+let cs=0;
+function light(){if(cs)return;cs=1;document.querySelectorAll('.flame').forEach(f=>f.classList.remove('hidden'));hint.classList.add('hidden');blowBtn.classList.remove('hidden');wish.classList.remove('hidden');tone(523,.2)}
+function blow(){if(cs!==1)return;cs=2;stopMic();document.querySelectorAll('.flame').forEach(f=>f.classList.add('hidden'));blowBtn.classList.add('hidden');wish.textContent='желание сбудется! ✨';
+ confetti({particleCount:160,spread:120,origin:{y:.6},colors:['#c8915b','#6f4a35','#f7ecda','#e8d2b4','#3a2318']});say('Котики','МЯУ-У-У! С днём рождения! 🎉');setTimeout(()=>go(1),2600)}
+let y0=0;document.querySelector('.s1 .card').addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
+document.querySelector('.s1 .card').addEventListener('touchend',e=>{if(y0-e.changedTouches[0].clientY>50)blow()});
+let mS,mA,mC,base=[],vol=1;
+async function mic(){try{mS=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false}});mC=new(window.AudioContext||window.webkitAudioContext)();mA=mC.createAnalyser();mA.fftSize=256;mC.createMediaStreamSource(mS).connect(mA);micBtn.textContent='🎤 дуй в телефон!';micBtn.style.animation='pulse 1s infinite';vol=bg.volume;bg.volume=.15;base=[];det()}catch(e){micBtn.textContent='🎤 нет доступа — жми кнопку'}}
+function det(){if(!mA||cs!==1)return;const d=new Uint8Array(mA.frequencyBinCount);mA.getByteFrequencyData(d);let s=0;for(let i=0;i<15;i++)s+=d[i];s/=15;
+ if(base.length<30){base.push(s)}else{const b=base.reduce((a,c)=>a+c)/base.length;if(s>b+35&&s>70){blow();return}}requestAnimationFrame(det)}
+function stopMic(){if(mS){mS.getTracks().forEach(t=>t.stop());mS=null;mA=null;bg.volume=vol}}
+// photos
+photos.innerHTML=PHOTOS.map((s,i)=>`<div class="polaroid" style="transform:rotate(${ROT[i]}deg);"><div class="tape" style="${i%2?'right':'left'}:18px"></div><img src="${s}" alt="${CAP[i]}"><p>${CAP[i]}</p></div>`).join('');
+// game
+let score=0,t=20,gt,sp;
+function msg(h,s,b){amsg.innerHTML=`<div style="font-size:50px">${h}</div><p class="hand" style="font-size:26px;line-height:1.1;color:var(--esp)">${s}</p><button class="btn" onclick="start()">${b}</button>`;amsg.classList.remove('hidden')}
+function upd(){score_.textContent=score}
+const score_=document.getElementById('score');
+function start(){clearInterval(gt);clearInterval(sp);arena.querySelectorAll('.fall').forEach(e=>e.remove());score=0;t=20;upd();tl.textContent=t;amsg.classList.add('hidden');
+ gt=setInterval(()=>{t--;tl.textContent=t;if(t<=0)end()},1000);sp=setInterval(spawn,500)}
+function spawn(){const r=Math.random(),bad=r<.2,big=!bad&&r<.35,pts=bad?-2:big?3:1;
+ const e=document.createElement('button');e.className='fall';e.textContent=bad?'🐶':big?'🐈‍⬛':['🐱','😺','🐈'][Math.random()*3|0];
+ e.style.left=Math.random()*(arena.clientWidth-50)+'px';e.style.top='-50px';e.style.transition='top '+(2+Math.random()*1.5)+'s linear';arena.appendChild(e);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.top=arena.clientHeight+'px'));const l=setTimeout(()=>e.remove(),4000);
+ e.onpointerdown=ev=>{ev.stopPropagation();clearTimeout(l);score=Math.max(0,score+pts);upd();tone(bad?220:660,.08);e.textContent=bad?'💥':'✨';e.style.pointerEvents='none';setTimeout(()=>e.remove(),200)}}
+function end(){clearInterval(gt);clearInterval(sp);arena.querySelectorAll('.fall').forEach(e=>e.remove());const hi=score>=15;
+ msg(hi?'🏆':'🐱',(hi?'Мастер котиков! ':'Неплохо! ')+'Твой счёт: <b>'+score+'</b>.<br>С днём рождения, Динара!','Ещё раз');if(hi)confetti({particleCount:120,spread:100,origin:{y:.6}})}
+msg('🐈‍⬛','Лови котиков, а собак избегай! 20 секунд.','Начать');
+// blind boxes
+let order=[...FIGS.keys()].sort(()=>Math.random()-.5),pick=null;
+function render(){bhint.textContent=pick===null?'Выбери ОДНУ коробочку. Что внутри — то и твой подарок! 🎂':'Твой подарок выбран! 🎁';
+ g9.innerHTML=order.map((k,j)=>pick===null?`<button class="box" onclick="pk(${j},this)"><b>?</b>мяу</button>`:`<div class="fig ${j===pick?'win':'dim'}"><img src="${FIGS[k]}" alt=""></div>`).join('')}
+function pk(j,el){if(pick!==null)return;el.classList.add('shake');tone(330,.15);setTimeout(()=>{pick=j;render();gift_()},900)}
+function gift_(){gift.innerHTML=`<div class="card" style="width:86%;text-align:center"><img src="${FIGS[order[pick]]}" style="height:250px;max-width:100%;object-fit:contain;border-radius:14px"><h3 class="hand" style="font-size:34px;color:var(--esp);margin-top:6px">Твоя Нёта! 🤎</h3><p class="hand" style="font-size:24px;line-height:1.1;color:var(--moc)">С днём рождения, Динара!<br>Это твой подарок 🎁</p><button class="btn" style="margin-top:10px" onclick="gift.classList.add('hidden')">Мяу, спасибо! 🐾</button></div>`;gift.classList.remove('hidden');confetti({particleCount:150,spread:110,origin:{y:.5}})}
+render();
+// tones
+let ac;function tone(f,d){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+</script>
+</body>
+</html>
