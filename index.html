@@ -14,7 +14,7 @@
 html,body{height:100%}
 body{font-family:'Nunito',system-ui,sans-serif;background:radial-gradient(circle at 50% 0,#6f4a35,#2a170f 75%);display:flex;align-items:center;justify-content:center;padding:8px;user-select:none;overflow:hidden;touch-action:manipulation}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-.app{position:relative;width:100%;max-width:420px;height:780px;max-height:96vh;border-radius:38px;border:6px solid var(--car);background:var(--cr);box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden}
+.app{position:relative;width:100%;max-width:420px;height:min(780px,calc(100dvh - 16px));max-height:none;border-radius:38px;border:6px solid var(--car);background:var(--cr);box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden}
 .paws{background:radial-gradient(circle at 20% 30%,rgba(111,74,53,.12) 0 6px,transparent 7px),radial-gradient(circle at 30% 24%,rgba(111,74,53,.12) 0 4px,transparent 5px),radial-gradient(circle at 11% 24%,rgba(111,74,53,.12) 0 4px,transparent 5px),var(--lat);background-size:90px 90px}
 header{position:absolute;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(var(--esp),rgba(58,35,24,0))}
 .chip{background:var(--car);color:var(--esp);font-weight:800;font-size:12px;padding:6px 12px;border-radius:99px}
@@ -52,13 +52,14 @@ footer{position:absolute;bottom:0;left:0;right:0;height:64px;z-index:30;backgrou
 .box:active{transform:scale(.93)}
 .box b{font-size:34px;font-family:'Nunito'}
 .box.dim{opacity:.4;filter:grayscale(.6)}
-.fig{aspect-ratio:3/4;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
-.fig img{max-width:100%;max-height:100%;object-fit:contain}
+.fig{aspect-ratio:3/4;position:relative;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .fig.dim{opacity:.5}.fig.win{transform:scale(1.12);filter:drop-shadow(0 0 10px #c8915b)}
 @keyframes shake{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
 .shake{animation:shake .15s linear 6}
 #gift{position:absolute;inset:0;z-index:60;background:rgba(20,10,5,.8);align-items:center;justify-content:center;display:flex}
 #intro{position:absolute;inset:0;z-index:70;background:linear-gradient(160deg,#6f4a35,#2a170f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--cr);text-align:center;padding:24px;cursor:pointer}
+@media (max-width:480px){:root{padding:0}body{padding:0}.app{max-width:none;height:100dvh;border-width:0;border-radius:0}header{padding-top:calc(12px + env(safe-area-inset-top,0px))}footer{height:calc(64px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px)}.slide{padding:calc(58px + env(safe-area-inset-top,0px)) 14px calc(76px + env(safe-area-inset-bottom,0px))}.grid9{gap:10px}}
 </style>
 </head>
 <body>
@@ -67,7 +68,7 @@ footer{position:absolute;bottom:0;left:0;right:0;height:64px;z-index:30;backgrou
   <div id="intro" onclick="openCard()">
     <div id="introCat"></div>
     <h1 class="title" style="font-size:34px">Для Динары</h1>
-    <p class="hand" style="font-size:28px">нажми, чтобы открыть 💌<br>(со звуком 🎧)</p>
+    <p class="hand" style="font-size:28px">нажми, чтобы открыть 💌</p>
   </div>
   <header>
     <div class="chip">🎂 21 год!</div>
@@ -122,6 +123,7 @@ footer{position:absolute;bottom:0;left:0;right:0;height:64px;z-index:30;backgrou
       <div class="hand" style="align-self:center;transform:rotate(-2deg);background:var(--cr);padding:6px 24px;font-size:30px;font-weight:700;text-align:center;line-height:1.1;color:var(--esp)">Открываем<br>блайнд-боксы 🎁</div>
       <p id="bhint" style="text-align:center;color:var(--lat);font-weight:800;font-size:13px;margin-top:10px"></p>
       <div id="g9" class="grid9"></div>
+      <button id="giftBtn" class="btn hidden" onclick="gift_()" style="align-self:center;margin-top:10px;background:var(--car);color:var(--esp)">🎁 Посмотреть подарок</button>
     </section>
   </div>
   <div id="bubble" class="bubble hidden"><div id="bn" style="font-size:10px;color:var(--moc)"></div><div id="bt"></div></div>
@@ -184,7 +186,7 @@ function end(){clearInterval(gt);clearInterval(sp);arena.querySelectorAll('.fall
 msg('🐈‍⬛','Лови котиков, а собак избегай! 20 секунд.','Начать');
 // blind boxes
 let order=[...FIGS.keys()].sort(()=>Math.random()-.5),pick=null;
-function render(){bhint.textContent=pick===null?'Выбери ОДНУ коробочку. Что внутри — то и твой подарок! 🎂':'Твой подарок выбран! 🎁';
+function render(){giftBtn.classList.toggle('hidden',pick===null);bhint.textContent=pick===null?'Выбери ОДНУ коробочку. Что внутри — то и твой подарок! 🎂':'Твой подарок выбран! 🎁';
  g9.innerHTML=order.map((k,j)=>pick===null?`<button class="box" onclick="pk(${j},this)"><b>?</b>мяу</button>`:`<div class="fig ${j===pick?'win':'dim'}"><img src="${FIGS[k]}" alt=""></div>`).join('')}
 function pk(j,el){if(pick!==null)return;el.classList.add('shake');tone(330,.15);setTimeout(()=>{pick=j;render();gift_()},900)}
 function gift_(){gift.innerHTML=`<div class="card" style="width:86%;text-align:center">${order[pick]===8?'<div style="display:inline-block;background:var(--esp);color:var(--cr);font-weight:800;font-size:11px;padding:3px 10px;border-radius:6px;margin-bottom:4px">SECRET EDITION ✨</div><br>':''}<img src="${FIGS[order[pick]]}" style="height:250px;max-width:100%;object-fit:contain"><h3 class="hand" style="font-size:34px;color:var(--esp);margin-top:6px">${NAMES[order[pick]]} 🤎</h3><p class="hand" style="font-size:24px;line-height:1.1;color:var(--moc)">С днём рождения, Динара!<br>Это твой подарок 🎁</p><button class="btn" style="margin-top:10px" onclick="gift.classList.add('hidden')">Мяу, спасибо! 🐾</button></div>`;gift.classList.remove('hidden');confetti({particleCount:150,spread:110,origin:{y:.5}})}
